@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "bruno",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -91.3, "left": -216.2, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -189.6, "left": -199.8, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 133.1, "left": -201.8, "attrs": {} },
+    {
+      "type": "wokwi-bme280",
+      "id": "temp",
+      "top": 10,
+      "left": 250,
+      "attrs": { "label": "TMP117 (I2C)" }
+    }
+  ],
+  "connections": [
+    [ "esp:26", "bz1:SIG", "green", [ "v0" ] ],
+    [ "bz1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp:34", "orange", [ "v0" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "temp:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "temp:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "temp:SDA", "esp:21", "blue", [ "v0" ] ],
+    [ "temp:SCL", "esp:22", "blue", [ "v0" ] ],
+    [ "bz1:2", "esp:D26", "green", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.2", "green", [ "v0" ] ],
+    [ "pot1:SIG", "esp:D34", "green", [ "v0" ] ]
+  ],
+  "serialMonitor": { "convertEol": false, "display": "terminal", "newline": "lf" },
+  "dependencies": {}
+}
